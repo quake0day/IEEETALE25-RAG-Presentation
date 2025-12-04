@@ -1,0 +1,636 @@
+\documentclass[aspectratio=169]{beamer}
+
+% -------------------------------------------------
+% Basic setup
+% -------------------------------------------------
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{caption}
+
+% -------------------------------------------------
+% Title info (edit as needed)
+% -------------------------------------------------
+\title[Vector vs. Graph RAG for Educational AI]{Vector vs. Graph RAG for Educational AI:\\An Empirical Study Across Subjects and Question Types}
+\author[Short Author List]{
+  First Author \inst{1} \and
+  Second Author \inst{1} \and
+  Third Author \inst{2}
+}
+\institute[]{
+  \inst{1} Affiliation 1 \\
+  \inst{2} Affiliation 2
+}
+\date[IEEE TALE 2025]{IEEE TALE 2025}
+
+% Optional: a subtle footline with short title and author
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{
+    \begin{beamercolorbox}[wd=.8\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace*{1em}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+    \end{beamercolorbox}
+  }
+}
+
+% -------------------------------------------------
+\begin{document}
+% -------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Why Do LLMs Struggle in Classrooms?}
+  \begin{block}{The Promise}
+    Large language models offer huge potential for education:
+    automatic feedback, adaptive tutoring, personalized learning materials
+  \end{block}
+
+  \vspace{1em}
+  \begin{block}{The Reality: Three Critical Problems}
+    \begin{enumerate}
+      \item \textbf{Hallucinations \& Fabrications}\\
+            Generates plausible-sounding but factually incorrect information
+      \item \textbf{Outdated Knowledge}\\
+            Training data doesn't match current textbooks and curricula
+      \item \textbf{Misaligned Responses}\\
+            Answers may be correct but don't match learning objectives
+    \end{enumerate}
+  \end{block}
+
+  \vspace{0.5em}
+  \centering
+  \textbf{Solution:} We need \textcolor{blue}{curriculum-aligned, textbook-grounded} answers!
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{RAG: Making AI Answers Evidence-Based}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.55\textwidth}
+      \textbf{How RAG Works:}
+      \begin{enumerate}
+        \item \textcolor{blue}{Retrieve} relevant information from course materials
+        \item \textcolor{blue}{Augment} the LLM's context with this information
+        \item \textcolor{blue}{Generate} grounded, curriculum-aligned answers
+      \end{enumerate}
+
+      \vspace{1em}
+      \textbf{Two Approaches We Compare:}
+      \begin{itemize}
+        \item \textbf{Vector RAG} (OpenAI)\\
+              Fast semantic similarity search\\
+              \textcolor{gray}{\small Easy to set up, low latency}
+        \vspace{0.5em}
+        \item \textbf{Graph RAG} (Microsoft)\\
+              Knowledge graph + multi-hop reasoning\\
+              \textcolor{gray}{\small Local mode \& Global mode}
+      \end{itemize}
+
+      \vspace{0.5em}
+      \textcolor{gray}{\small Both are turnkey services accessible to schools!}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_rag_vector_vs_graph.png}
+      \captionof{figure}{Vector vs. Graph RAG comparison}
+    \end{column}
+  \end{columns}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{The Gap: Previous Studies Miss Educational Reality}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{What Previous Studies Used:}
+      \begin{itemize}
+        \item Wikipedia articles
+        \item News stories
+        \item Finance/medical documents
+      \end{itemize}
+
+      \vspace{1em}
+      \textcolor{red}{\textbf{Problem:}} These don't reflect real classrooms!
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{What Schools Actually Need:}
+      \begin{itemize}
+        \item Long, complex textbooks
+        \item Multiple subjects\\
+              \textcolor{gray}{\small (History, Literature, Science, CS)}
+        \item Different question types\\
+              \textcolor{gray}{\small (Facts $\rightarrow$ Themes)}
+        \item Budget constraints
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{1em}
+  \begin{center}
+    \fbox{\parbox{0.9\textwidth}{\centering
+      \textbf{Educators need practical guidance:}\\
+      Which RAG for which task? At what cost?
+    }}
+  \end{center}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Three Research Questions for Educators}
+  \begin{block}{\textbf{RQ1:} Accuracy \& Quality}
+    In multi-subject classroom Q\&A, how do Vector RAG and Graph RAG compare on:
+    \begin{itemize}
+      \item Retrieval accuracy?
+      \item Explanation quality for learning?
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{\textbf{RQ2:} Handling Knowledge Updates}
+    When curriculum knowledge changes (new textbook editions), which method:
+    \begin{itemize}
+      \item Better resists outdated information?
+      \item Stays faithful to the updated textbook?
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{\textbf{RQ3:} Cost vs. Performance}
+    Under typical school budgets and hardware:
+    \begin{itemize}
+      \item What are the setup costs and query costs?
+      \item Is the performance gain worth the extra cost?
+    \end{itemize}
+  \end{block}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Our New Dataset: EduScopeQA}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{What Makes It Special:}
+      \begin{itemize}
+        \item \textcolor{blue}{Multi-Subject}\\
+              History, Literature, Science, Computer Science
+        \item \textcolor{blue}{Multi-Scope}\\
+              3 types of questions at different complexity levels
+        \item \textcolor{blue}{Realistic Scale}\\
+              3,176 Q\&A pairs from $\approx$1.6M words
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Question Types by Scope:}
+      \begin{enumerate}
+        \item \textbf{Specific}\\
+              \textcolor{gray}{\small Single paragraph}\\
+              \textcolor{gray}{\small E.g., "Define photosynthesis"}
+        \item \textbf{Sectional}\\
+              \textcolor{gray}{\small Multi-paragraph/chapter}\\
+              \textcolor{gray}{\small E.g., "Explain Wilson's diplomacy"}
+        \item \textbf{Thematic}\\
+              \textcolor{gray}{\small Cross-cutting themes}\\
+              \textcolor{gray}{\small E.g., "Symbolism in Moby Dick"}
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \centering
+  \textcolor{gray}{\small First dataset designed specifically for evaluating RAG in education!}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{EduScopeQA Composition (Table I)}
+  \small
+  \centering
+  % Option 1: include cropped Table I figure from the paper
+  % \includegraphics[width=\linewidth]{table1_eduscopeqa_composition.pdf}
+  % Option 2: re-typeset a condensed version as below:
+
+  \begin{tabular}{lrrrr}
+    \toprule
+    Subject & Words & Specific & Sectional & Thematic \\
+    \midrule
+    Literature & 397{,}148 & 679 & 80 & 40 \\
+    History    & 384{,}136 & 713 & 77 & 38 \\
+    Comp.\ Sci.& 402{,}055 & 664 & 72 & 35 \\
+    Science    & 397{,}994 & 678 & 80 & 20 \\
+    \midrule
+    Total      & 1{,}581{,}333 & 2{,}734 & 309 & 133 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1ex}
+  \footnotesize
+  Table I. EduScopeQA dataset composition across subjects and question scopes.
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Question Generation Pipeline (Fig.\,1)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Long texts are processed via:
+          \begin{enumerate}
+            \item Chunking and sectioning
+            \item Content screening (remove front matter, objectives, etc.)
+            \item Hierarchical summarization (chunk \(\rightarrow\) section \(\rightarrow\) global)
+            \item Specific/sectional question generation with local + global context
+            \item Thematic question generation from global summaries
+            \item Filtering and review of QA pairs
+          \end{enumerate}
+        \item Designed to mimic realistic educational scenarios:
+          \begin{itemize}
+            \item supports varied text lengths and structures
+            \item yields non-trivial, explainable questions
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig1_eduscopeqa_pipeline.png}
+      \captionof{figure}{EduScopeQA question generation pipeline (Fig.~1).}
+    \end{column}
+  \end{columns}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Case Study 1: Setup and Evaluation}
+  \begin{itemize}
+    \item \textbf{Corpora}:
+      \begin{itemize}
+        \item full subject-specific texts uploaded / indexed for each system
+      \end{itemize}
+    \item \textbf{Systems compared}:
+      \begin{itemize}
+        \item OpenAI Vector RAG
+        \item GraphRAG Local
+        \item GraphRAG Global
+      \end{itemize}
+    \item \textbf{LLM-as-a-judge evaluation}:
+      \begin{itemize}
+        \item GPT-4.1-Nano compares answers pairwise
+        \item criteria:
+          \begin{itemize}
+            \item Comprehensiveness
+            \item Directness
+            \item Faithfulness
+            \item Learnability
+          \end{itemize}
+        \item AB--BA ordering to reduce positional bias
+        \item outcomes aggregated as \textbf{win rates} per system and criterion
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{CS1: Specific Questions -- Vector RAG Excels}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item For \textbf{specific factual questions}:
+          \begin{itemize}
+            \item OpenAI Vector RAG attains the highest win rates in:
+              \begin{itemize}
+                \item Directness (succinct, to-the-point answers)
+                \item Often strong Faithfulness on localized facts
+              \end{itemize}
+            \item GraphRAG Global sometimes over-summarizes and misses fine-grained details.
+          \end{itemize}
+        \item Interpretation:
+          \begin{itemize}
+            \item Vector RAG is well suited to:
+              \begin{itemize}
+                \item flashcard-style practice
+                \item quick glossary lookups
+                \item rapid clarification questions on a single paragraph
+              \end{itemize}
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig2_cs1_specific.png}
+      \captionof{figure}{Win rates on specific questions (excerpt from Fig.~2 / Table~II).}
+    \end{column}
+  \end{columns}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{CS1: Sectional / Thematic Questions -- GraphRAG Global Shines}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item For \textbf{sectional} and \textbf{thematic} questions:
+          \begin{itemize}
+            \item GraphRAG Global achieves the highest win rates in:
+              \begin{itemize}
+                \item Comprehensiveness
+                \item Learnability
+                \item Faithfulness on broader questions
+              \end{itemize}
+            \item Multi-hop traversal over a structured knowledge graph allows effective synthesis of dispersed evidence.
+          \end{itemize}
+        \item Particularly strong in:
+          \begin{itemize}
+            \item Literature and History, where themes span tens of thousands of words.
+          \end{itemize}
+        \item Suggests GraphRAG Global as a strong candidate for:
+          \begin{itemize}
+            \item seminar-style discussion questions
+            \item thematic essay prompts
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig2_cs1_thematic.png}
+      \captionof{figure}{Win rates on sectional and thematic questions (Fig.~2).}
+    \end{column}
+  \end{columns}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Case Study 2: Knowledge Shift with KnowShiftQA}
+  \begin{itemize}
+    \item \textbf{Dataset}: KnowShiftQA
+      \begin{itemize}
+        \item 5 secondary-level textbooks:
+          Physics, Chemistry, Biology, Geography, History
+        \item Textbooks contain \emph{deliberately altered} facts to simulate curriculum updates.
+        \item Example: night-vision goggles detect \emph{ultraviolet} instead of infrared.
+      \end{itemize}
+    \item \textbf{Goal}:
+      \begin{itemize}
+        \item Assess whether systems prioritize the provided textbook over their internal world knowledge.
+      \end{itemize}
+    \item \textbf{Retrieval scopes}:
+      \begin{itemize}
+        \item Short: generating chunk only
+        \item Medium: \(\pm 30\) surrounding chunks
+        \item Full: the entire textbook
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{CS2 Results: Accuracy by Subject and Text Length (Fig.\,4)}
+  \centering
+  \includegraphics[width=\linewidth]{fig4_cs2_accuracy.png}
+  \captionof{figure}{Case Study~2 average accuracy by subject and retrieval scope (Fig.~4).}
+
+  \vspace{1ex}
+  \small
+  Across Biology, Geography, and History in full-text retrieval, GraphRAG Local often achieves the highest accuracy.
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{CS2 Interpretation: GraphRAG Local vs. Vector RAG}
+  \begin{itemize}
+    \item \textbf{Full textbooks (large, dense corpora)}:
+      \begin{itemize}
+        \item GraphRAG Local outperforms OpenAI Vector RAG and GraphRAG Global in accuracy.
+        \item Local graph neighborhoods help focus on the precise curriculum facts.
+        \item Particularly important when textbook and world knowledge diverge.
+      \end{itemize}
+    \item \textbf{Smaller corpora (short/medium scopes)}:
+      \begin{itemize}
+        \item Vector RAG matches or slightly outperforms GraphRAG Local.
+        \item Graph construction overhead brings little benefit and can add noise.
+      \end{itemize}
+    \item Takeaway:
+      \begin{block}{}
+        For high-stakes, curriculum-accurate answers over large textbooks, GraphRAG Local offers the highest fidelity. For smaller contexts, vector RAG is more efficient and competitive.
+      \end{block}
+  \end{itemize}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Cost and Latency: Indexing and Querying (Table III)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.55\textwidth}
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+        \textbf{Indexing (CS1)} & Time (s) & LLM Calls \\
+        \midrule
+        OpenAI RAG & 11.4 & 0 \\
+        GraphRAG   & 2142.2 & 4025.3 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{1ex}
+
+      \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Query Time (s)} & OpenAI & G.\ Local & G.\ Global \\
+        \midrule
+        CS1 & 4.7 & 36.5 & 70.1 \\
+        CS2 Full & 5.0 & 35.6 & 39.4 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item OpenAI Vector RAG:
+          \begin{itemize}
+            \item negligible indexing overhead
+            \item lowest query latency
+          \end{itemize}
+        \item GraphRAG (Local/Global):
+          \begin{itemize}
+            \item 10--20\(\times\) higher indexing cost
+            \item slower query time, especially for Global
+          \end{itemize}
+        \item Practical implication:
+          \begin{itemize}
+            \item Vector RAG is well suited for everyday chatbots.
+            \item GraphRAG is better when indices can be amortized across cohorts and reused over semesters.
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Branching System: Combining the Best of Both Worlds}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Lightweight router uses an LLM to choose:
+          \begin{itemize}
+            \item \textbf{Global} for thematic, broad questions
+            \item \textbf{Vector} for precise, short-context queries
+            \item \textbf{Local} for large textbooks and multiple-choice questions
+          \end{itemize}
+        \item Proof-of-concept evaluation:
+          \begin{itemize}
+            \item Achieves highest \textbf{overall faithfulness} in CS1.
+            \item In CS2, leverages Vector RAG for small scopes and Local GraphRAG for full textbooks.
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig5_branching_prompt.png}
+      \captionof{figure}{Branching prompt for method choice (Fig.~5).}
+    \end{column}
+  \end{columns}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Practical Decision Guide for Educators}
+  \begin{center}
+    \large \textbf{Which RAG should you choose?}
+  \end{center}
+
+  \vspace{0.5em}
+  \begin{block}{Use Vector RAG (OpenAI) if you have...}
+    \begin{itemize}
+      \item Limited budget and IT support
+      \item Small to medium course materials
+      \item Need for quick fact lookups and flashcard-style learning
+      \item Students asking specific, focused questions
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Use GraphRAG Global if you want...}
+    \begin{itemize}
+      \item Rich, comprehensive explanations for thematic questions
+      \item Support for seminar discussions and essay writing
+      \item Deep, interconnected concept explanations
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Use GraphRAG Local if you need...}
+    \begin{itemize}
+      \item High-fidelity answers from large, dense textbooks
+      \item Strict curriculum alignment (e.g., updated textbook editions)
+      \item Multiple-choice question generation with precise sourcing
+    \end{itemize}
+  \end{block}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Key Takeaways: No One-Size-Fits-All Solution}
+  \begin{center}
+    \large \textbf{Each RAG method has its sweet spot!}
+  \end{center}
+
+  \vspace{1em}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \colorbox{blue!10}{\parbox{0.95\textwidth}{
+        \centering
+        \textbf{Vector RAG}\\[0.5em]
+        \textcolor{blue}{Best for:}\\
+        • Flashcards\\
+        • Quick facts\\
+        • Low budget\\[0.5em]
+        \textcolor{green}{78\% accuracy}\\
+        \textcolor{green}{Lowest cost}
+      }}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \colorbox{green!10}{\parbox{0.95\textwidth}{
+        \centering
+        \textbf{Graph RAG Global}\\[0.5em]
+        \textcolor{blue}{Best for:}\\
+        • Thematic questions\\
+        • Deep discussions\\
+        • Essay prompts\\[0.5em]
+        \textcolor{green}{72-83\% win rate}\\
+        \textcolor{green}{Rich explanations}
+      }}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \colorbox{orange!10}{\parbox{0.95\textwidth}{
+        \centering
+        \textbf{Graph RAG Local}\\[0.5em]
+        \textcolor{blue}{Best for:}\\
+        • Large textbooks\\
+        • Curriculum fidelity\\
+        • Knowledge shifts\\[0.5em]
+        \textcolor{green}{89\% accuracy}\\
+        \textcolor{red}{Higher cost}
+      }}
+    \end{column}
+  \end{columns}
+
+  \vspace{1em}
+  \begin{center}
+    \fbox{\parbox{0.85\textwidth}{\centering
+      \textbf{Smart Solution:} Use a branching router to automatically\\
+      select the best method based on question type and corpus size!
+    }}
+  \end{center}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}{Future Work}
+  \begin{itemize}
+    \item \textbf{Classroom pilots} with students and teachers:
+      \begin{itemize}
+        \item measure learning gains, engagement, and retention.
+      \end{itemize}
+    \item \textbf{Multimodal extensions}:
+      \begin{itemize}
+        \item diagrams, videos, mathematical notation, interactive simulations.
+      \end{itemize}
+    \item \textbf{Adaptive routing}:
+      \begin{itemize}
+        \item incorporate student proficiency, learning objectives, and real-time performance signals.
+      \end{itemize}
+    \item Goal: \textbf{truly adaptive educational AI} that is technically robust and pedagogically effective.
+  \end{itemize}
+\end{frame}
+%--------------------------------------------------
+
+%--------------------------------------------------
+\begin{frame}[plain]
+  \centering
+  \vfill
+  {\Huge Thank you!}\\[1em]
+  {\Large Questions?}
+  \vfill
+\end{frame}
+%--------------------------------------------------
+
+\end{document}

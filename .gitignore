@@ -1,0 +1,20 @@
+# LaTeX temporary files
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# System files
+.DS_Store
+*~
+
+# Backup files
+*_back.pdf
+
+# Temporary directories
+pptx_temp/
